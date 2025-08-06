@@ -12,7 +12,7 @@ if (localPropertiesFile.exists()) {
         localProperties.load(reader)
     }
 }
-
+    
 def flutterVersionCode = localProperties.getProperty("flutter.versionCode")
 if (flutterVersionCode == null) {
     flutterVersionCode = "1"
@@ -55,4 +55,18 @@ android {
 
 flutter {
     source = "../.."
+}
+
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    implementation(name: 'PayLib-release-2.0.14', ext: 'aar')
+    implementation(name: 'sunmiui-1.1.27', ext: 'aar')
+
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
 }
